@@ -1,0 +1,145 @@
+{% include 'default.html' %}
+
+<style>
+  /* Base styles */
+
+  /* Warning box container */
+  .warning-box {
+    background-color: #fff;
+    /* border: 1px solid #ccc; */
+    border-radius: 5px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+  }
+
+  /* Warning message */
+  .warning-message {
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  /* Refresh button */
+  .refresh-button {
+    border: none;
+    background-color: #144da1;
+    margin-bottom: 10px;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+  }
+
+  /* Optional: Button hover effect */
+  .refresh-button:hover {
+    background-color: #0a3f77;
+    color: white;
+    font-weight: bold;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 75%;
+  }
+
+  th,
+  td {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+
+  caption {
+    color: rgb(80, 80, 80);
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+
+  tfoot {
+    font-weight: bold;
+    background-color: #f2f2f2;
+  }
+
+  .predi {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .pred {
+    margin-top: 1.3rem;
+    text-align: left;
+  }
+  .summ{
+    font-weight: bold;
+    font-size: 2.2rem;
+  }
+</style>
+</style>
+
+<body>
+  <div class="warning-box" id="prediction" style="position: absolute">
+    <br />
+    <table border="1">
+      <caption>Prediction by various models</caption>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Predicted Disease</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for model, values in data.items() %}
+        <tr>
+          <td>{{ model }}</td>
+          <td>{{ values[0][0] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <table border="1">
+      <thead>
+          <tr>
+              <th>Symptoms provided</th>
+          </tr>
+      </thead>
+      <tbody>
+          <tr>
+              <td>
+                  {% for symptom in symptoms %}
+                      {{ symptom }}, 
+                  {% endfor %}
+              </td>
+          </tr>
+      </tbody>
+  </table>
+  <p class="pred"style="font-weight: bold; text-align:left">Age:{{age}} | Gender: {{gender}} | Overal Prediction: {{disease[0]}}</p>
+
+    <div class="predi">
+      <!-- <p class="summ">Summary<p> -->
+      <p class="pred" style="font-weight: bold;margin-top: 2.0rem;">Source: {{src}}</p>
+      <p class="pred">{{info}} </p>
+    </div>
+    <!-- <p>{{info}}</p> -->
+
+
+    <button class="refresh-button" onclick="history.back()">Go Back</button>
+  </div>
+</body>
